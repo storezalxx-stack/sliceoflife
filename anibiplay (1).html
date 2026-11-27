@@ -1,0 +1,572 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#10101b">
+
+<title>ANIME CLAN — Tutorial Center</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+/* =========================
+   GLOBAL
+========================= */
+
+:root {
+  --bg: #10101b;
+  --card: #1c1b2b;
+  --border: #302e45;
+  --text: #f4f0ff;
+  --muted: #aaa5c0;
+  --purple: #927aff;
+  --pink: #ec83c2;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background:
+    radial-gradient(
+      circle at 10% 0%,
+      #302453 0,
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 100% 80%,
+      #3c2442 0,
+      transparent 30%
+    ),
+    var(--bg);
+
+  color: var(--text);
+  min-height: 100vh;
+  padding: 22px 15px;
+}
+
+.container {
+  width: 100%;
+  max-width: 850px;
+  margin: auto;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 35px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.logo {
+  width: 45px;
+  height: 45px;
+  border-radius: 15px;
+  overflow: hidden;
+  flex-shrink: 0;
+
+  background: linear-gradient(
+    135deg,
+    #8065ff,
+    #e77bc1
+  );
+
+  display: grid;
+  place-items: center;
+}
+
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.brand h3 {
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.brand small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+  text-align: center;
+  padding: 38px 20px;
+
+  border: 1px solid var(--border);
+  border-radius: 25px;
+
+  background: linear-gradient(
+    140deg,
+    #27213f,
+    #211b30
+  );
+
+  box-shadow: 0 15px 40px #00000030;
+  margin-bottom: 30px;
+}
+
+.hero-icon {
+  width: 75px;
+  height: 75px;
+  border-radius: 25px;
+  overflow: hidden;
+
+  background: linear-gradient(
+    135deg,
+    #8065ff,
+    #e77bc1
+  );
+
+  display: grid;
+  place-items: center;
+
+  margin: 0 auto 18px;
+
+  box-shadow: 0 10px 30px #927aff40;
+}
+
+.hero-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero h1 {
+  font-size: clamp(27px, 6vw, 40px);
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.hero h1 span {
+  color: var(--purple);
+}
+
+.hero p {
+  max-width: 470px;
+  margin: 10px auto 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.hero-label {
+  display: inline-block;
+  margin-top: 17px;
+  padding: 7px 13px;
+
+  border-radius: 30px;
+  background: #927aff20;
+  color: #b5a6ff;
+
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+/* =========================
+   SECTION TITLE
+========================= */
+
+.section-title {
+  margin-bottom: 17px;
+}
+
+.section-title h2 {
+  font-size: 21px;
+  font-weight: 900;
+}
+
+.section-title p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* =========================
+   MENU
+========================= */
+
+.menu-list {
+  display: grid;
+  gap: 15px;
+}
+
+.menu-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  padding: 20px;
+
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 21px;
+
+  text-decoration: none;
+  color: var(--text);
+
+  transition:
+    transform .2s,
+    border-color .2s,
+    background .2s;
+
+  box-shadow: 0 10px 25px #00000015;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+.menu-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--purple);
+  background: #242139;
+}
+
+.menu-card:active {
+  transform: scale(.985);
+}
+
+/* ICON MENU */
+
+.menu-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  font-size: 27px;
+  background: #927aff20;
+}
+
+.menu-card:nth-child(2) .menu-icon {
+  background: #e7a13b20;
+}
+
+.menu-card:nth-child(3) .menu-icon {
+  background: #43c99b20;
+}
+
+/* MENU TEXT */
+
+.menu-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.menu-content small {
+  color: var(--purple);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.menu-content h3 {
+  font-size: 18px;
+  font-weight: 900;
+  margin-top: 3px;
+}
+
+.menu-content p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+  line-height: 1.6;
+}
+
+/* ARROW */
+
+.menu-arrow {
+  font-size: 25px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+  text-align: center;
+  margin-top: 40px;
+  padding: 22px 10px;
+
+  border-top: 1px solid var(--border);
+
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.footer strong {
+  color: var(--text);
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width: 500px) {
+
+  body {
+    padding: 16px 12px;
+  }
+
+  .navbar {
+    margin-bottom: 25px;
+  }
+
+  .hero {
+    padding: 30px 15px;
+    border-radius: 22px;
+  }
+
+  .hero-icon {
+    width: 68px;
+    height: 68px;
+  }
+
+  .menu-card {
+    padding: 16px;
+    gap: 12px;
+    border-radius: 18px;
+  }
+
+  .menu-icon {
+    width: 51px;
+    height: 51px;
+    font-size: 24px;
+    border-radius: 15px;
+  }
+
+  .menu-content h3 {
+    font-size: 16px;
+  }
+
+  .menu-content p {
+    font-size: 11px;
+  }
+
+  .menu-arrow {
+    font-size: 22px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- =====================
+       NAVBAR
+  ====================== -->
+
+  <nav class="navbar">
+
+    <div class="brand">
+
+      <div class="logo">
+        <img src="sol.jpg" alt="⟳">
+      </div>
+
+      <div>
+        <h3>SLICE OF LIFE</h3>
+        <small>TUTORIAL CENTER</small>
+      </div>
+
+    </div>
+
+  </nav>
+
+
+  <!-- =====================
+       HERO
+  ====================== -->
+
+  <header class="hero">
+
+    <div class="hero-icon">
+      <img src="anibiplay.jpg" alt="⟳">
+    </div>
+
+    <h1>
+      ANIME <span>CLAN</span>
+    </h1>
+
+    <p>
+      Selamat datang di pusat tutorial Anime Clan.
+      Temukan panduan donate dan informasi
+      persyaratan untuk bergabung dengan clan.
+    </p>
+
+    <span class="hero-label">
+      ANIME CLAN GUIDE
+    </span>
+
+  </header>
+
+
+  <!-- =====================
+       MENU TUTORIAL
+  ====================== -->
+
+  <section>
+
+    <div class="section-title">
+
+      <h2>Pilih Tutorial</h2>
+
+      <p>
+        Silakan pilih panduan yang ingin kamu buka.
+      </p>
+
+    </div>
+
+
+    <div class="menu-list">
+
+
+      <!-- MENU 1: KEMBALI -->
+
+      <a href="index.html" class="menu-card">
+
+        <div class="menu-icon">
+          🏠
+        </div>
+
+        <div class="menu-content">
+
+          <small>MENU UTAMA</small>
+
+          <h3>KEMBALI</h3>
+
+          <p>
+            Kembali menuju halaman utama.
+          </p>
+
+        </div>
+
+        <div class="menu-arrow">
+          ›
+        </div>
+
+      </a>
+
+
+      <!-- MENU 2: DONATE -->
+
+      <a href="anibiplayd.html" class="menu-card">
+
+        <div class="menu-icon">
+          💎
+        </div>
+
+        <div class="menu-content">
+
+          <small>GUIDE 01</small>
+
+          <h3>Tutorial Donate</h3>
+
+          <p>
+            Pelajari cara melakukan donate dan
+            berkontribusi untuk perkembangan clan.
+          </p>
+
+        </div>
+
+        <div class="menu-arrow">
+          ›
+        </div>
+
+      </a>
+
+
+      <!-- MENU 3: SYARAT CLAN -->
+
+      <a href="aniclan.html" class="menu-card">
+
+        <div class="menu-icon">
+          📋
+        </div>
+
+        <div class="menu-content">
+
+          <small>GUIDE 02</small>
+
+          <h3>Syarat Masuk Clan</h3>
+
+          <p>
+            Informasi persyaratan dan ketentuan
+            sebelum bergabung dengan clan.
+          </p>
+
+        </div>
+
+        <div class="menu-arrow">
+          ›
+        </div>
+
+      </a>
+
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================
+       FOOTER
+  ====================== -->
+
+  <footer class="footer">
+
+    <strong>SLICE OF LIFE</strong>
+
+    <p>
+      Official Tutorial Center<br>
+      © 2026 All Rights Reserved.
+    </p>
+
+  </footer>
+
+</div>
+
+</body>
+</html>
