@@ -1,0 +1,1735 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#c9c7d6">
+
+<title>SLICE OF LIFE — Tutorial Center Official</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+/* GLOBAL */
+
+:root {
+  --bg: #c9c7d6;
+  --card: #dedce8;
+  --ink: #262442;
+  --muted: #625f78;
+  --border: #b9b6c8;
+  --purple: #6952e8;
+  --shadow: 0 12px 30px #443b8018;
+}
+
+body.dark-mode {
+  --bg: #151522;
+  --card: #222235;
+  --ink: #f1efff;
+  --muted: #aaa7c4;
+  --border: #38364d;
+  --purple: #a092ff;
+  --shadow: 0 12px 30px #00000020;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 20px;
+}
+
+body {
+  font-family: 'Nunito', Arial, sans-serif;
+  background:
+    radial-gradient(ellipse at 0% 5%, #e4dfff 0, transparent 30%),
+    radial-gradient(ellipse at 100% 35%, #ffe4f1 0, transparent 30%),
+    var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  padding: 22px 16px 35px;
+  transition: background .25s, color .25s;
+  overflow-x: hidden;
+}
+
+body.dark-mode {
+  background:
+    radial-gradient(ellipse at 0% 5%, #38305d 0, transparent 32%),
+    radial-gradient(ellipse at 100% 35%, #48273e 0, transparent 30%),
+    var(--bg);
+}
+
+.container {
+  width: 100%;
+  max-width: 1000px;
+  margin: auto;
+}
+
+/* NAVBAR */
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 19px;
+  font-weight: 900;
+}
+
+.brand-logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #7962ff, #ff83bd);
+  color: white;
+  font-size: 25px;
+  box-shadow: 0 6px 17px #8971ff40;
+}
+
+.brand-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.brand small {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.theme-switch {
+  display: flex;
+  gap: 3px;
+  padding: 4px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+}
+
+.theme-btn {
+  border: none;
+  padding: 9px 12px;
+  border-radius: 25px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+}
+
+.theme-btn.active {
+  background: var(--purple);
+  color: white;
+}
+
+/* SEARCH + MINIGAME */
+
+.top-tools {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 22px;
+}
+
+.top-search {
+  flex: 1;
+  min-width: 0;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 0 19px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.top-search-icon {
+  width: 25px;
+  height: 25px;
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+.top-search input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.top-search input::placeholder {
+  color: var(--muted);
+  opacity: .9;
+}
+
+.minigame-button {
+  min-width: 190px;
+  height: 62px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 900;
+  white-space: nowrap;
+  transition: .2s;
+}
+
+.minigame-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+}
+
+.gamepad-icon {
+  width: 31px;
+  height: 31px;
+  color: #38d66f;
+  flex-shrink: 0;
+}
+
+/* BANNER SLIDER */
+
+.banner-slider {
+  width: 100%;
+  position: relative;
+  margin-bottom: 25px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.banner-viewport {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  padding: 8px 0 15px;
+  touch-action: pan-y;
+}
+
+.slides {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 0;
+  transition: transform .4s ease;
+  will-change: transform;
+}
+
+.slide {
+  position: relative;
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 100%;
+  aspect-ratio: 16 / 8;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--card);
+  border: 1px solid #ffffff35;
+}
+
+.slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.slider-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 0 4px;
+}
+
+.dot {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 10px;
+  height: 10px;
+  min-width: 10px;
+  min-height: 10px;
+  flex: 0 0 10px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #82939a;
+  opacity: .7;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0,0,0,.25);
+  transition: background .25s, opacity .25s, box-shadow .25s;
+}
+
+.dot.active {
+  opacity: 1;
+  background: #2196f3;
+  box-shadow:
+    0 0 5px #2196f3,
+    0 0 12px #2196f399,
+    0 2px 5px rgba(0,0,0,.35);
+}
+
+.dot:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 4px;
+}
+
+/* SUPPORT WEB */
+
+.premium-card {
+  width: 100%;
+  height: 58px;
+  margin-bottom: 25px;
+  background: linear-gradient(110deg, #393023, #302e27, #393023);
+  border: 1.5px solid #80612c;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .15s, filter .15s;
+}
+
+.premium-button {
+  background: #ffad00;
+  color: #442400;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: bold;
+  white-space: nowrap;
+  position: relative;
+  z-index: 2;
+}
+
+.crown {
+  display: block;
+  width: 24px;
+  height: 21px;
+  flex-shrink: 0;
+}
+
+.decoration {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 17%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.decoration svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.arrow {
+  position: absolute;
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #ffbd43;
+  font-size: 36px;
+  line-height: 1;
+  font-weight: 300;
+  z-index: 3;
+}
+
+.premium-card:active {
+  transform: scale(.985);
+  filter: brightness(.92);
+}
+
+.premium-card::after {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: -50%;
+  width: 35%;
+  height: 300%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffffff15,
+    #ffffffaa,
+    #ffffff15,
+    transparent
+  );
+  transform: rotate(25deg);
+  pointer-events: none;
+  z-index: 1;
+  animation: premiumShimmer 3s ease-in-out infinite;
+}
+
+@keyframes premiumShimmer {
+  0%, 65% {
+    left: -50%;
+    opacity: 0;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    left: 130%;
+    opacity: 0;
+  }
+}
+
+/* QUICK INFO */
+
+.quick-info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+  margin-bottom: 42px;
+}
+
+.quick-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px;
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.quick-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 15px;
+  font-size: 22px;
+}
+
+.quick-card:nth-child(1) .quick-icon {
+  background: #e8e1ff;
+}
+
+.quick-card:nth-child(2) .quick-icon {
+  background: #ffe2ee;
+}
+
+.quick-card:nth-child(3) .quick-icon {
+  background: #dcf9ed;
+}
+
+.quick-card strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.quick-card small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+/* SECTION HEADING */
+
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.section-heading h2 {
+  font-size: clamp(25px, 5vw, 35px);
+  letter-spacing: -1px;
+  font-weight: 900;
+}
+
+.section-heading p {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.section-tag {
+  padding: 9px 14px;
+  border-radius: 30px;
+  color: #7156e9;
+  background: #e7e2ff;
+  font-size: 12px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+/* TUTORIAL CARDS */
+
+.tutorial-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.tutorial-card {
+  --accent: #7962ff;
+  --soft: #efebff;
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  transition: transform .22s, box-shadow .22s;
+}
+
+.tutorial-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 35px #443b801a;
+}
+
+.tutorial-card:nth-child(2) {
+  --accent: #db619b;
+  --soft: #fff0f6;
+}
+
+.tutorial-card:nth-child(3) {
+  --accent: #278ec9;
+  --soft: #e5f6ff;
+}
+
+.tutorial-card:nth-child(4) {
+  --accent: #269c7b;
+  --soft: #e4faf2;
+}
+
+.tutorial-card:nth-child(5) {
+  --accent: #d99326;
+  --soft: #fff6dd;
+}
+
+.tutorial-card:nth-child(6) {
+  --accent: #9255d4;
+  --soft: #f2eaff;
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 17px;
+}
+
+.card-icon {
+  width: 59px;
+  height: 59px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 19px;
+  overflow: hidden;
+  background: var(--soft);
+  font-size: 29px;
+}
+
+.card-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-number {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.card-label {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 6px 10px;
+  border-radius: 30px;
+  color: var(--accent);
+  background: var(--soft);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.tutorial-card h3 {
+  font-size: 23px;
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+.tutorial-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+
+.card-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: auto;
+  padding: 13px 15px;
+  background: var(--soft);
+  color: var(--accent);
+  border-radius: 13px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 900;
+  transition: .2s;
+}
+
+.card-link:hover {
+  filter: brightness(.96);
+}
+
+body.dark-mode .tutorial-card:nth-child(n) {
+  --soft: #302d47;
+}
+
+body.dark-mode .quick-card:nth-child(n) .quick-icon {
+  background: #343149;
+}
+
+body.dark-mode .section-tag {
+  background: #302d47;
+  color: #c0b5ff;
+}
+
+.empty-message {
+  display: none;
+  text-align: center;
+  padding: 25px;
+  margin-top: 18px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  color: var(--muted);
+}
+
+/* REQUEST */
+
+.request-box {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-top: 42px;
+  padding: 30px;
+  border-radius: 25px;
+  background: linear-gradient(120deg, #dcd6ff, #ffe0ef);
+}
+
+.request-box h2 {
+  font-size: clamp(23px, 4vw, 32px);
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.request-box p {
+  max-width: 500px;
+  margin-top: 9px;
+  color: #6d6885;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.request-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 14px 19px;
+  background: #7962ff;
+  color: white;
+  text-decoration: none;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 900;
+  transition: .2s;
+}
+
+.request-button:hover {
+  transform: translateY(-3px);
+}
+
+body.dark-mode .request-box {
+  background: linear-gradient(120deg, #302a50, #482b43);
+}
+
+body.dark-mode .request-box p {
+  color: #d0c9e4;
+}
+
+/* FOOTER */
+
+.footer {
+  margin-top: 38px;
+  padding: 27px 15px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+
+.footer-brand {
+  font-size: 19px;
+  font-weight: 900;
+}
+
+.footer p {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 11px 17px;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 900;
+  box-shadow: var(--shadow);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+  body {
+    padding: 15px 11px 25px;
+  }
+
+  .navbar {
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 17px;
+  }
+
+  .brand {
+    font-size: 15px;
+    gap: 8px;
+  }
+
+  .brand-logo {
+    width: 39px;
+    height: 39px;
+    border-radius: 13px;
+  }
+
+  .nav-actions {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 9px;
+  }
+
+  .theme-btn {
+    padding: 8px 9px;
+    font-size: 11px;
+  }
+
+  .top-tools {
+    gap: 8px;
+    margin-bottom: 15px;
+  }
+
+  .top-search {
+    height: 54px;
+    gap: 9px;
+    padding: 0 12px;
+    border-radius: 17px;
+  }
+
+  .top-search-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .top-search input {
+    font-size: 13px;
+  }
+
+  .minigame-button {
+    min-width: 115px;
+    height: 54px;
+    padding: 0 10px;
+    gap: 7px;
+    border-radius: 17px;
+    font-size: 13px;
+  }
+
+  .gamepad-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .quick-info {
+    gap: 8px;
+    margin-bottom: 34px;
+  }
+
+  .quick-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 9px;
+    gap: 8px;
+    border-radius: 15px;
+  }
+
+  .quick-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 19px;
+    border-radius: 12px;
+  }
+
+  .quick-card strong {
+    font-size: 11px;
+  }
+
+  .quick-card small {
+    font-size: 9px;
+  }
+
+  .section-heading h2 {
+    font-size: 27px;
+  }
+
+  .section-heading p {
+    font-size: 12px;
+  }
+
+  .section-tag {
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+
+  .tutorial-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .tutorial-card {
+    padding: 20px;
+    border-radius: 21px;
+  }
+
+  .tutorial-card h3 {
+    font-size: 24px;
+  }
+
+  .tutorial-card p {
+    font-size: 14px;
+  }
+
+  .request-box {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 24px 20px;
+    margin-top: 32px;
+  }
+
+  .request-box p {
+    font-size: 13px;
+  }
+
+  .request-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 500px) {
+  .premium-card {
+    height: 48px;
+    padding: 0 9px;
+    border-radius: 17px;
+    margin-bottom: 20px;
+  }
+
+  .premium-button {
+    height: 36px;
+    padding: 0 12px;
+    font-size: 15px;
+    border-radius: 12px;
+    gap: 6px;
+  }
+
+  .crown {
+    width: 20px;
+    height: 18px;
+  }
+
+  .decoration {
+    width: 18%;
+  }
+
+  .arrow {
+    right: 5%;
+    font-size: 32px;
+  }
+
+  .banner-viewport {
+    padding: 6px 0 12px;
+  }
+
+  .slide {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 100%;
+    border-radius: 16px;
+    aspect-ratio: 16 / 8;
+  }
+
+  .slider-dots {
+    gap: 10px;
+    padding: 10px 0 3px;
+  }
+
+  .dot,
+  .dot.active {
+    width: 9px;
+    height: 9px;
+    min-width: 9px;
+    min-height: 9px;
+    flex-basis: 9px;
+  }
+}
+
+@media (max-width: 360px) {
+  .top-tools {
+    gap: 6px;
+  }
+
+  .top-search {
+    padding: 0 9px;
+  }
+
+  .top-search input {
+    font-size: 11px;
+  }
+
+  .minigame-button {
+    min-width: 100px;
+    font-size: 12px;
+    padding: 0 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+
+  .premium-card::after {
+    animation: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="top">
+
+  <!-- NAVBAR -->
+
+  <nav class="navbar">
+
+    <div class="brand">
+      <div class="brand-logo">
+        <img src="YNS.jpg" alt="Logo Slice of Life">
+      </div>
+
+      <div>
+        SLICE OF LIFE
+        <small>OFFICIAL WEB</small>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <div class="theme-switch">
+
+        <button type="button" id="lightMode"
+          class="theme-btn active" aria-pressed="true">
+          ☀️ Cerah
+        </button>
+
+        <button type="button" id="darkMode"
+          class="theme-btn" aria-pressed="false">
+          🌙 Gelap
+        </button>
+
+      </div>
+    </div>
+
+  </nav>
+
+  <!-- SEARCH + MINIGAME -->
+
+  <div class="top-tools">
+
+    <div class="top-search">
+
+      <svg class="top-search-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round">
+
+        <circle cx="10.8" cy="10.8" r="7.3"></circle>
+        <path d="m16.2 16.2 5 5"></path>
+
+      </svg>
+
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="Cari Tutorial Di Sini..."
+        aria-label="Cari tutorial">
+
+    </div>
+
+    <a href="minigame.html" class="minigame-button">
+
+      <svg class="gamepad-icon"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        xmlns="http://www.w3.org/2000/svg">
+
+        <path d="M7.1 6.1h9.8c2.1 0 3.8 1.5 4.2 3.5l1.1 5.3c.5 2.4-2.2 4.2-4.2 2.8l-2.8-2H8.8l-2.8 2c-2 1.4-4.7-.4-4.2-2.8l1.1-5.3c.4-2 2.1-3.5 4.2-3.5Z"/>
+
+        <path d="M7.2 9v4M5.2 11h4"
+          stroke="#174d2c"
+          stroke-width="1.5"
+          stroke-linecap="round"/>
+
+        <circle cx="16.3" cy="10" r="1" fill="#174d2c"/>
+        <circle cx="18.3" cy="12.5" r="1" fill="#174d2c"/>
+
+      </svg>
+
+      <span>Minigame</span>
+
+    </a>
+
+  </div>
+
+  <!-- BANNER SLIDER -->
+
+  <section class="banner-slider"
+    id="bannerSlider"
+    aria-label="Banner promosi Slice of Life">
+
+    <div class="banner-viewport">
+
+      <div class="slides">
+
+        <div class="slide">
+          <img src="sol.gif" alt="Banner 1" draggable="false">
+        </div>
+
+        <div class="slide">
+          <img src="banner2.jpg" alt="Banner 2" draggable="false">
+        </div>
+
+        <div class="slide">
+          <img src="banner3.jpg" alt="Banner 3" draggable="false">
+        </div>
+
+        <div class="slide">
+          <img src="banner4.jpg" alt="Banner 4" draggable="false">
+        </div>
+
+        <div class="slide">
+          <img src="banner5.jpg" alt="Banner 5" draggable="false">
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="slider-dots" aria-label="Navigasi banner">
+
+      <button type="button" class="dot active"
+        data-index="0" aria-label="Tampilkan banner 1"
+        aria-current="true"></button>
+
+      <button type="button" class="dot"
+        data-index="1" aria-label="Tampilkan banner 2"></button>
+
+      <button type="button" class="dot"
+        data-index="2" aria-label="Tampilkan banner 3"></button>
+
+      <button type="button" class="dot"
+        data-index="3" aria-label="Tampilkan banner 4"></button>
+
+      <button type="button" class="dot"
+        data-index="4" aria-label="Tampilkan banner 5"></button>
+
+    </div>
+
+  </section>
+
+  <!-- SUPPORT WEB -->
+
+  <a href="https://saweria.co/ZALXxuhuy"
+    class="premium-card"
+    target="_blank"
+    rel="noopener noreferrer">
+
+    <div class="premium-button">
+
+      <svg class="crown" viewBox="0 0 100 85"
+        xmlns="http://www.w3.org/2000/svg">
+
+        <path
+          d="M5 15 L30 32 L50 3 L70 32 L95 15 L87 78 L13 78 Z"
+          fill="#442400"
+        />
+
+      </svg>
+
+      <span>Suport web</span>
+
+    </div>
+
+    <div class="decoration">
+
+      <svg viewBox="0 0 260 220"
+        xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="none">
+
+        <path
+          d="M0 90 L95 105 L120 0 L220 70 L250 45 L260 220 L65 220 Z"
+          fill="#ffad24"
+          opacity="0.17"
+        />
+
+      </svg>
+
+    </div>
+
+    <div class="arrow">›</div>
+
+  </a>
+
+  <!-- QUICK INFO -->
+
+  <section class="quick-info">
+
+    <div class="quick-card">
+      <div class="quick-icon">📚</div>
+      <div>
+        <strong>Multi Tutorial</strong>
+        <small>Berbagai panduan</small>
+      </div>
+    </div>
+
+    <div class="quick-card">
+      <div class="quick-icon">⚡</div>
+      <div>
+        <strong>Mudah Dipahami</strong>
+        <small>Langkah demi langkah</small>
+      </div>
+    </div>
+
+    <div class="quick-card">
+      <div class="quick-icon">💡</div>
+      <div>
+        <strong>Pengertian SoL</strong>
+        <small>Usul-usul SoL</small>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- DAFTAR TUTORIAL -->
+
+  <main id="tutorial">
+
+    <div class="section-heading">
+
+      <div>
+        <h2>Jelajahi</h2>
+        <p>Pilih kategori yang ingin kamu cari.</p>
+      </div>
+
+      <span class="section-tag">ALL GUIDES ✦</span>
+
+    </div>
+
+    <div class="tutorial-grid" id="tutorialGrid">
+
+      <!-- ANIBIPLAY -->
+
+      <article class="tutorial-card"
+        data-search="anibiplay anime donasi donate kontribusi support">
+
+        <div class="card-top">
+
+          <div class="card-icon">
+            <img src="anibiplay.jpg" alt="Anibiplay">
+          </div>
+
+          <span class="card-number">GUIDE 01</span>
+
+        </div>
+
+        <span class="card-label">ANIME CLAN</span>
+
+        <h3>Anibiplay</h3>
+
+        <p>
+          Panduan kontribusi, cara join, dan informasi
+          terkait Anibiplay yang disusun langkah demi langkah.
+        </p>
+
+        <a href="/anibiplay" class="card-link">
+          Buka <span>↗</span>
+        </a>
+
+      </article>
+
+      <!-- WIBUKU -->
+
+      <article class="tutorial-card"
+        data-search="wibuku anime premium akun level profil">
+
+        <div class="card-top">
+
+          <div class="card-icon">
+            <img src="wibuku.jpg" alt="Wibuku">
+          </div>
+
+          <span class="card-number">GUIDE 02</span>
+
+        </div>
+
+        <span class="card-label">ANIME CLAN</span>
+
+        <h3>Wibuku</h3>
+
+        <p>
+          Berbagai panduan Wibuku, mulai dari penggunaan
+          fitur, profil, akun, dan informasi lainnya.
+        </p>
+
+        <a href="/wibuku" class="card-link">
+          Buka <span>↗</span>
+        </a>
+
+      </article>
+
+      <!-- TIKTOK OFFICIAL -->
+
+      <article class="tutorial-card"
+        data-search="tiktok media sosial akun resmi slice of life sol">
+
+        <div class="card-top">
+
+          <div class="card-icon">
+            <img src="tiktok.jpg" alt="TikTok Official">
+          </div>
+
+          <span class="card-number">GUIDE 03</span>
+
+        </div>
+
+        <span class="card-label">MEDIA SOCIAL</span>
+
+        <h3>TikTok Official</h3>
+
+        <p>
+          Ikuti akun TikTok resmi Slice of Life untuk
+          mendapatkan informasi dan konten terbaru.
+        </p>
+
+        <a
+          href="https://www.tiktok.com/@solslice.of.life?_r=1&_t=ZS-9BkcBkvE0rU"
+          class="card-link"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          Buka Akun <span>↗</span>
+
+        </a>
+
+      </article>
+
+    </div>
+
+    <div class="empty-message" id="emptyMessage">
+      Tutorial tidak ditemukan. Coba kata kunci lainnya.
+    </div>
+
+  </main>
+
+  <!-- REQUEST -->
+
+  <section class="request-box">
+
+    <div>
+      <h2>Punya Saran Tutorial?</h2>
+
+      <p>
+        Berikan saran atau permintaan tutorial agar
+        website Slice of Life semakin lengkap.
+      </p>
+    </div>
+
+    <a href="https://wa.me/"
+      class="request-button"
+      target="_blank"
+      rel="noopener noreferrer">
+
+      Kirim Saran ↗
+
+    </a>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+
+    <div class="footer-brand">
+      SLICE OF LIFE
+    </div>
+
+    <p>
+      Bersama-sama menjalani kebersamaan sebagai keluarga besar.<br>
+      Terima kasih sudah berkunjung!
+    </p>
+
+    <a href="https://saweria.co/ZALXxuhuy"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="social-link">
+
+      Support Web Kami ↗
+
+    </a>
+
+    <p>
+      © 2026 Slice of Life.
+    </p>
+
+  </footer>
+
+</div>
+
+<script>
+
+/* MODE CERAH DAN GELAP */
+
+const lightButton = document.getElementById("lightMode");
+const darkButton = document.getElementById("darkMode");
+
+const themeColor = document.querySelector(
+  'meta[name="theme-color"]'
+);
+
+function setTheme(theme) {
+
+  const isDark = theme === "dark";
+
+  document.body.classList.toggle("dark-mode", isDark);
+
+  lightButton.classList.toggle("active", !isDark);
+  darkButton.classList.toggle("active", isDark);
+
+  lightButton.setAttribute("aria-pressed", String(!isDark));
+  darkButton.setAttribute("aria-pressed", String(isDark));
+
+  themeColor.setAttribute(
+    "content",
+    isDark ? "#151522" : "#c9c7d6"
+  );
+
+  try {
+    localStorage.setItem("tutorial-center-theme", theme);
+  } catch (error) {}
+
+}
+
+lightButton.addEventListener("click", () => setTheme("light"));
+darkButton.addEventListener("click", () => setTheme("dark"));
+
+try {
+  const savedTheme = localStorage.getItem("tutorial-center-theme");
+  setTheme(savedTheme === "dark" ? "dark" : "light");
+} catch (error) {
+  setTheme("light");
+}
+
+
+/* PENCARIAN TUTORIAL */
+
+const searchInput = document.getElementById("searchInput");
+
+const tutorialCards = document.querySelectorAll(
+  ".tutorial-card"
+);
+
+const emptyMessage = document.getElementById("emptyMessage");
+
+searchInput.addEventListener("input", function () {
+
+  const keyword = this.value.toLowerCase().trim();
+
+  let visibleCount = 0;
+
+  tutorialCards.forEach(card => {
+
+    const content = (
+      card.innerText + " " + (card.dataset.search || "")
+    ).toLowerCase();
+
+    const match = content.includes(keyword);
+
+    card.style.display = match ? "flex" : "none";
+
+    if (match) visibleCount++;
+
+  });
+
+  emptyMessage.style.display =
+    visibleCount === 0 ? "block" : "none";
+
+});
+
+
+/* BANNER SLIDER */
+
+const slider = document.getElementById("bannerSlider");
+
+if (slider) {
+
+  const viewport = slider.querySelector(".banner-viewport");
+  const slideTrack = slider.querySelector(".slides");
+  const slideItems = slider.querySelectorAll(".slide");
+  const dots = slider.querySelectorAll(".dot");
+
+  let currentSlide = 0;
+  let sliderTimer = null;
+
+  let pointerDown = false;
+  let isHorizontalDrag = false;
+
+  let startX = 0;
+  let startY = 0;
+  let dragOffset = 0;
+
+  const totalSlides = slideItems.length;
+
+  function getSlideWidth() {
+    return viewport.clientWidth;
+  }
+
+  function updateSliderPosition(animate = true) {
+
+    if (totalSlides === 0) return;
+
+    const width = getSlideWidth();
+
+    slideTrack.style.transition = animate
+      ? "transform .4s ease"
+      : "none";
+
+    const position =
+      (-currentSlide * width) + dragOffset;
+
+    slideTrack.style.transform =
+      `translate3d(${position}px, 0, 0)`;
+
+  }
+
+  function updateDots() {
+
+    dots.forEach((dot, index) => {
+
+      const active = index === currentSlide;
+
+      dot.classList.toggle("active", active);
+
+      if (active) {
+        dot.setAttribute("aria-current", "true");
+      } else {
+        dot.removeAttribute("aria-current");
+      }
+
+    });
+
+  }
+
+  function showSlide(index, animate = true) {
+
+    if (totalSlides === 0) return;
+
+    currentSlide = Math.max(
+      0,
+      Math.min(index, totalSlides - 1)
+    );
+
+    dragOffset = 0;
+
+    updateSliderPosition(animate);
+    updateDots();
+
+  }
+
+  function startSliderTimer() {
+
+    clearInterval(sliderTimer);
+
+    if (totalSlides <= 1) return;
+
+    sliderTimer = setInterval(() => {
+
+      if (!document.hidden && !pointerDown) {
+
+        const nextSlide =
+          (currentSlide + 1) % totalSlides;
+
+        showSlide(nextSlide);
+
+      }
+
+    }, 5000);
+
+  }
+
+  /* KLIK TITIK */
+
+  dots.forEach(dot => {
+
+    dot.addEventListener("click", () => {
+
+      const index = Number(dot.dataset.index);
+
+      if (!Number.isInteger(index)) return;
+      if (index < 0 || index >= totalSlides) return;
+
+      showSlide(index);
+      startSliderTimer();
+
+    });
+
+  });
+
+  /* MULAI GESER */
+
+  viewport.addEventListener("pointerdown", event => {
+
+    if (
+      event.pointerType === "mouse" &&
+      event.button !== 0
+    ) {
+      return;
+    }
+
+    pointerDown = true;
+    isHorizontalDrag = false;
+
+    startX = event.clientX;
+    startY = event.clientY;
+
+    dragOffset = 0;
+
+    clearInterval(sliderTimer);
+
+    viewport.setPointerCapture(event.pointerId);
+
+  });
+
+  /* GERAKKAN BANNER */
+
+  viewport.addEventListener("pointermove", event => {
+
+    if (!pointerDown) return;
+
+    const moveX = event.clientX - startX;
+    const moveY = event.clientY - startY;
+
+    if (!isHorizontalDrag) {
+
+      if (
+        Math.abs(moveX) > 5 &&
+        Math.abs(moveX) > Math.abs(moveY)
+      ) {
+        isHorizontalDrag = true;
+      } else {
+        return;
+      }
+
+    }
+
+    const atFirstSlide =
+      currentSlide === 0 && moveX > 0;
+
+    const atLastSlide =
+      currentSlide === totalSlides - 1 && moveX < 0;
+
+    if (atFirstSlide || atLastSlide) {
+      dragOffset = moveX * 0.25;
+    } else {
+      dragOffset = moveX;
+    }
+
+    updateSliderPosition(false);
+
+  });
+
+  /* LEPAS JARI */
+
+  function finishDrag() {
+
+    if (!pointerDown) return;
+
+    pointerDown = false;
+
+    const threshold = getSlideWidth() * 0.15;
+
+    if (isHorizontalDrag) {
+
+      if (dragOffset < -threshold) {
+        showSlide(currentSlide + 1);
+
+      } else if (dragOffset > threshold) {
+        showSlide(currentSlide - 1);
+
+      } else {
+        showSlide(currentSlide);
+      }
+
+    } else {
+      showSlide(currentSlide);
+    }
+
+    isHorizontalDrag = false;
+    dragOffset = 0;
+
+    startSliderTimer();
+
+  }
+
+  viewport.addEventListener("pointerup", finishDrag);
+  viewport.addEventListener("pointercancel", finishDrag);
+
+  /* POSISI ULANG SAAT LAYAR BERUBAH */
+
+  window.addEventListener("resize", () => {
+    updateSliderPosition(false);
+  });
+
+  /* PAUSE SAAT TAB TIDAK AKTIF */
+
+  document.addEventListener("visibilitychange", () => {
+
+    if (document.hidden) {
+      clearInterval(sliderTimer);
+    } else {
+      startSliderTimer();
+    }
+
+  });
+
+  /* TAMPILKAN SLIDE PERTAMA */
+
+  showSlide(0, false);
+
+  /* AUTOPLAY */
+
+  startSliderTimer();
+
+}
+
+</script>
+
+</body>
+</html>
