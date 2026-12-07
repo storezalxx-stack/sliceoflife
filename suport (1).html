@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f5ff">
+<title>Anibiplay — Support Center</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg: #f5f5ff;
+  --ink: #242344;
+  --muted: #77768e;
+  --card: #ffffff;
+  --border: #e9e7f5;
+  --soft-card: #ffffffc9;
+  --purple: #7962ff;
+  --white: #ffffff;
+  --photo-bg: #f3f0ff;
+}
+
+body.dark-mode {
+  --bg: #151522;
+  --ink: #f1efff;
+  --muted: #aaa7c4;
+  --card: #222235;
+  --border: #37364d;
+  --soft-card: #222235;
+  --white: #222235;
+  --photo-bg: #302c45;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 20px;
+}
+
+body {
+  font-family: 'Nunito', Arial, sans-serif;
+  background:
+    radial-gradient(ellipse at 5% 5%, #e3dfff 0, transparent 30%),
+    radial-gradient(ellipse at 95% 30%, #ffe3f0 0, transparent 28%),
+    var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  padding: 25px 16px 40px;
+  overflow-x: hidden;
+  transition: background .25s, color .25s;
+}
+
+body.dark-mode {
+  background:
+    radial-gradient(ellipse at 5% 5%, #38305d 0, transparent 32%),
+    radial-gradient(ellipse at 95% 30%, #48273e 0, transparent 30%),
+    var(--bg);
+}
+
+.container {
+  width: 100%;
+  max-width: 920px;
+  margin: auto;
+}
+
+
+/* TOMBOL KELUAR DI BAWAH */
+.exit-button {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 14px 30px;
+  min-width: 180px;
+
+  border-radius: 30px;
+  background: linear-gradient(135deg, #7962ff, #b477ff);
+  color: white;
+  border: 1px solid #ffffff50;
+
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+
+  box-shadow: 0 8px 25px #7962ff50;
+  backdrop-filter: blur(12px);
+
+  transition: background .2s;
+}
+
+.exit-button span {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.exit-button:hover {
+  background: linear-gradient(135deg, #654be8, #9857ed);
+}
+
+body.dark-mode .exit-button {
+  background: linear-gradient(135deg, #5140bd, #8249b8);
+  color: white;
+}
+
+@media (max-width: 520px) {
+  .exit-button {
+    bottom: 18px;
+    padding: 13px 26px;
+    min-width: 170px;
+  }
+}
+
+
+/* NAVBAR */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 35px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: -.5px;
+}
+
+.brand-logo {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #8b75ff, #ff81bc);
+  border-radius: 15px;
+  color: white;
+  font-size: 23px;
+  box-shadow: 0 6px 15px #a18aff55;
+}
+
+.brand small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.theme-switch {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 30px;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+.theme-btn {
+  border: none;
+  padding: 9px 12px;
+  border-radius: 25px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  color: var(--muted);
+  background: transparent;
+  transition: .2s;
+}
+
+.theme-btn.active {
+  background: var(--purple);
+  color: white;
+  box-shadow: 0 3px 8px #7962ff35;
+}
+
+.support-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 17px;
+  border-radius: 30px;
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 900;
+  white-space: nowrap;
+  box-shadow: 0 5px 0 #d7d1f0;
+  transition: .2s;
+}
+
+body.dark-mode .support-button {
+  box-shadow: 0 5px 0 #38364d;
+}
+
+.support-button:hover {
+  transform: translateY(-3px);
+}
+
+/* HERO */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(125deg, #7962ff 0%, #9c77ff 48%, #ff91c7 100%);
+  border-radius: 30px;
+  padding: 42px 32px;
+  margin-bottom: 26px;
+  color: white;
+  box-shadow: 0 16px 35px #8974e52e;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  right: -65px;
+  top: -100px;
+  border: 35px solid #ffffff20;
+  border-radius: 50%;
+}
+
+.hero::after {
+  content: "✦";
+  position: absolute;
+  right: 55px;
+  bottom: 20px;
+  color: #fff2a8;
+  font-size: 80px;
+  transform: rotate(15deg);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 610px;
+}
+
+.eyebrow {
+  display: inline-block;
+  background: #ffffff27;
+  border: 1px solid #ffffff45;
+  padding: 7px 13px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.6px;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-size: clamp(31px, 6vw, 53px);
+  line-height: 1.12;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  margin-bottom: 15px;
+}
+
+.hero h1 span {
+  color: #ffed9e;
+}
+
+.hero p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #ffffffec;
+  max-width: 460px;
+}
+
+.hero-bottom {
+  margin-top: 24px;
+}
+
+.hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  color: #6951df;
+  text-decoration: none;
+  padding: 13px 20px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 900;
+  transition: .2s;
+}
+
+.hero-link:hover {
+  transform: translateY(-3px);
+}
+
+/* INFO */
+
+.info-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+  margin-bottom: 40px;
+}
+
+.info-item {
+  background: var(--soft-card);
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  padding: 18px 12px;
+  text-align: center;
+  box-shadow: 0 7px 20px #50448c09;
+}
+
+.info-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 9px;
+  border-radius: 14px;
+  font-size: 22px;
+}
+
+.info-item:nth-child(1) .info-icon {
+  background: #e7e1ff;
+}
+
+.info-item:nth-child(2) .info-icon {
+  background: #ffe2ee;
+}
+
+.info-item:nth-child(3) .info-icon {
+  background: #dcf9ed;
+}
+
+.info-item strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.info-item small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* HEADING PANDUAN */
+
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.section-heading h2 {
+  font-size: clamp(25px, 5vw, 35px);
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.section-heading p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.step-count {
+  flex-shrink: 0;
+  background: #e7e2ff;
+  color: #7156e9;
+  border-radius: 30px;
+  padding: 9px 13px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+/* KARTU PANDUAN */
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.step {
+  --accent: #7962ff;
+  --soft: #efebff;
+
+  background: var(--card);
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 9px 28px #413b7010;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.step:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 32px #413b7018;
+}
+
+.step:nth-child(2) {
+  --accent: #ed71a9;
+  --soft: #fff0f6;
+}
+
+.step:nth-child(3) {
+  --accent: #c28a18;
+  --soft: #fff6dd;
+}
+
+.step:nth-child(4) {
+  --accent: #239d7c;
+  --soft: #e4faf2;
+}
+
+.step:nth-child(5) {
+  --accent: #258dc7;
+  --soft: #e5f6ff;
+}
+
+.step:nth-child(6) {
+  --accent: #9255d4;
+  --soft: #f2eaff;
+}
+
+.step:nth-child(7) {
+  --accent: #d9684e;
+  --soft: #fff0e9;
+}
+
+.step-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 23px 25px 17px;
+}
+
+.step-number {
+  flex-shrink: 0;
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: var(--soft);
+  color: var(--accent);
+  font-size: 25px;
+  font-weight: 900;
+  transform: rotate(-4deg);
+}
+
+.step-heading {
+  min-width: 0;
+  flex: 1;
+}
+
+.step-label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 1.7px;
+  text-transform: uppercase;
+  font-weight: 900;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.step-heading h3 {
+  font-size: clamp(18px, 3.5vw, 24px);
+  line-height: 1.3;
+  font-weight: 900;
+}
+
+.step-description {
+  padding: 0 25px 20px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* FOTO */
+
+.photo-frame {
+  padding: 0 18px 18px;
+}
+
+.photo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 17px;
+  background:
+    radial-gradient(circle at 15% 20%, #ffffff7d 0 5%, transparent 5.5%),
+    radial-gradient(circle at 85% 75%, #ffffff6b 0 7%, transparent 7.5%),
+    linear-gradient(135deg, var(--soft), var(--photo-bg));
+  border: 1px solid var(--border);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  display: block;
+  object-fit: contain;
+  position: absolute;
+  inset: 0;
+}
+
+.photo-placeholder {
+  text-align: center;
+  color: var(--accent);
+  padding: 20px;
+}
+
+.photo-placeholder .camera-icon {
+  display: block;
+  font-size: 48px;
+  margin-bottom: 9px;
+}
+
+.photo-placeholder strong {
+  display: block;
+  font-size: 21px;
+  font-weight: 900;
+}
+
+.photo-placeholder small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+/* FOOTER */
+
+.footer {
+  margin-top: 45px;
+  padding: 30px 20px;
+  text-align: center;
+  border-radius: 25px;
+  background: linear-gradient(120deg, #e6e0ff, #ffe6f1);
+}
+
+.footer-logo {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.footer p {
+  color: #77738f;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 7px;
+}
+
+.back-top {
+  display: inline-flex;
+  margin-top: 17px;
+  padding: 11px 20px;
+  border-radius: 30px;
+  background: white;
+  color: #242344;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 900;
+  box-shadow: 0 4px 12px #4c3d7910;
+}
+
+/* DARK MODE */
+
+body.dark-mode .info-icon {
+  filter: brightness(.8);
+}
+
+body.dark-mode .step-number {
+  filter: brightness(.9);
+}
+
+body.dark-mode .footer {
+  background: linear-gradient(120deg, #302a50, #482b43);
+  border: 1px solid var(--border);
+}
+
+body.dark-mode .footer p {
+  color: #c0bad8;
+}
+
+body.dark-mode .back-top {
+  background: #343149;
+  color: #ffffff;
+}
+
+body.dark-mode .photo-placeholder {
+  color: #c0b2ff;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 520px) {
+  body {
+    padding: 15px 11px 25px;
+  }
+
+  .navbar {
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .brand {
+    font-size: 15px;
+    gap: 8px;
+  }
+
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+  }
+
+  .nav-actions {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 9px;
+  }
+
+  .theme-btn {
+    padding: 8px 9px;
+    font-size: 11px;
+  }
+
+  .support-button {
+    padding: 10px 13px;
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 30px 21px;
+    border-radius: 24px;
+    margin-bottom: 17px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .hero p {
+    font-size: 13px;
+  }
+
+  .hero::after {
+    right: 17px;
+    bottom: 12px;
+    font-size: 50px;
+  }
+
+  .info-strip {
+    gap: 8px;
+    margin-bottom: 33px;
+  }
+
+  .info-item {
+    padding: 13px 5px;
+    border-radius: 15px;
+  }
+
+  .info-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 19px;
+  }
+
+  .info-item strong {
+    font-size: 11px;
+  }
+
+  .info-item small {
+    font-size: 9px;
+  }
+
+  .section-heading {
+    margin-bottom: 17px;
+  }
+
+  .step {
+    border-radius: 20px;
+  }
+
+  .step-header {
+    gap: 12px;
+    padding: 19px 16px 13px;
+  }
+
+  .step-number {
+    width: 47px;
+    height: 47px;
+    border-radius: 15px;
+    font-size: 22px;
+  }
+
+  .step-description {
+    padding: 0 17px 17px;
+    font-size: 13px;
+  }
+
+  .photo-frame {
+    padding: 0 11px 11px;
+  }
+
+  .photo {
+  aspect-ratio: 3 / 4;
+  min-height: 400px;
+}
+
+  .photo img {
+    min-height: 210px;
+  }
+
+  .photo-placeholder strong {
+    font-size: 18px;
+  }
+
+  .steps {
+    gap: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="top">
+  
+  
+<!-- TOMBOL KEMBALI KE HALAMAN UTAMA -->
+<a href="index.html" class="exit-button"> KELUAR
+</a>
+
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="brand">
+      <div class="brand-logo">✦</div>
+      <div>
+        ANIBIPLAY
+        <small>Zal SoL</small>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+
+      <!-- TOMBOL MODE -->
+      <div class="theme-switch">
+        <button type="button" id="lightMode"
+          class="theme-btn active" aria-pressed="true">
+          ☀️ Cerah
+        </button>
+
+        <button type="button" id="darkMode"
+          class="theme-btn" aria-pressed="false">
+          🌙 Gelap
+        </button>
+      </div>
+
+      <!-- GANTI LINK TUJUAN SUPPORT -->
+      <a href="https://saweria.co/ZALXxuhuy"
+         class="support-button"
+         target="_blank"
+         rel="noopener noreferrer">
+        ♡ SUPPORT
+      </a>
+
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">✦ ANIBIPLAY SUPPORT CENTER</div>
+
+      <h1>
+        CARA<br>
+        KONTRIBUSI/<br>
+        <span>DONATE</span>
+      </h1>
+
+      <p>
+        Mau ikut donasi clan di Anibiplay?
+        Ikuti panduan di bawah ini langkah demi langkah
+        supaya prosesnya lebih mudah.
+      </p>
+
+      <div class="hero-bottom">
+        <a href="#panduan" class="hero-link">
+          Mulai panduan <span>↓</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- INFO -->
+  <section class="info-strip">
+    <div class="info-item">
+      <div class="info-icon">📖</div>
+      <strong>7 Langkah</strong>
+      <small>Panduan lengkap</small>
+    </div>
+
+    <div class="info-item">
+      <div class="info-icon">🖼️</div>
+      <strong>Visual Guide</strong>
+      <small>Dilengkapi gambar</small>
+    </div>
+
+    <div class="info-item">
+      <div class="info-icon">✨</div>
+      <strong>Easy Steps</strong>
+      <small>Mudah diikuti</small>
+    </div>
+  </section>
+
+  <!-- PANDUAN -->
+  <main id="panduan">
+
+    <div class="section-heading">
+      <div>
+        <h2>Let's get started!</h2>
+        <p>Ikuti setiap langkah dengan teliti.</p>
+      </div>
+
+      <div class="step-count">01 — 07</div>
+    </div>
+
+    <div class="steps">
+
+      <article class="step">
+        <div class="step-header">
+          <div class="step-number">01</div>
+          <div class="step-heading">
+            <span class="step-label">STEP ONE</span>
+            <h3>DI HALAMAN UATAMA</h3>
+          </div>
+        </div>
+        <p class="step-description">
+         pencet bagaian anigames yang ada di pojok kanan atas
+        </p>
+        <div class="photo-frame">
+          <div class="photo">
+            <img src="IMG-20261026-WA0000.jpg" alt="Langkah pertama">
+            -->
+          </div>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="step-header">
+          <div class="step-number">02</div>
+          <div class="step-heading">
+            <span class="step-label">STEP TWO</span>
+            <h3>DI BAGIAN MENU</h3>
+          </div>
+        </div>
+        <p class="step-description">
+          Pilih halaham yang bertuliskan CLAN.
+        </p>
+        <div class="photo-frame">
+          <div class="photo">
+            <img src="WA_1792948611419.jpeg" alt="Langkah kedua"> -->
+          </div>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="step-header">
+          <div class="step-number">03</div>
+          <div class="step-heading">
+            <span class="step-label">STEP THREE</span>
+            <h3>TUNGGU WAKTU</h3>
+          </div>
+        </div>
+        <p class="step-description">
+          Di bagian clan, lihat waktu setelah tulisan NEXT, tunggu hingga 24 jam setelah kamu bergabung ke clan
+        </p>
+        <div class="photo-frame">
+          <div class="photo">
+            <img src="WA_1792948948027.jpeg" alt="Langkah ketiga"> -->
+          </div>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="step-header">
+          <div class="step-number">04</div>
+          <div class="step-heading">
+            <span class="step-label">STEP FOUR</span>
+            <h3>CLAIM AC</h3>
+          </div>
+        </div>
+        <p class="step-description">
+         Setelah menunggu 24 jam AC sudah bisa kamu claim. setelah kamu claim,kamu bisa claim lagi saat reset di pukul 7 pagi wib 
+        </p>
+        <div class="photo-frame">
+          <div class="photo">
+            <div class="photo-placeholder">
+              <span class="camera-icon">📷</span>
+              <strong>GAMBAR 04</strong>
+              <small>Masukkan foto panduan keempat</small>
+            </div>
+            <!-- <img src="foto4.jpg" alt="Langkah keempat"> -->
+          </div>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="step-header">
+          <div class="step-number">05</div>
+          <div class="step-heading">
+            <span class="step-label">STEP FIVE</span>
+            <h3>PERIKSA KETENTUAN</h3>
+          </div>
+        </div>
+        <p class="step-description">
+          Setelah itu lihat di info clan/sebelum masuk clan, berapa perjanjian kontribusi/donasi sebagian AC yang kamu claim.
+        </p>
+        <div class="photo-frame">
+          <div class="photo">
+            <div class="photo-placeholder">
+              <span class="camera-icon">📷</span>
+              <strong>GAMBAR 05</strong>
+              <small>Masukkan foto panduan kelima</small>
+            </div>
+            <!-- <img src="foto5.jpg" alt="Langkah kelima"> -->
+          </div>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="step-header">
+          <div class="step-number">06</div>
+          <div class="step-heading">
+            <span class="step-label">STEP SIX</span>
+            <h3>DONASI CLAN</h3>
+          </div>
+        </div>
+        <p class="step-description">
+          Pencet bagian yang terdapat tulisan donasi clan.
+        </p>
+        <div class="photo-frame">
+          <div class="photo">
+            <div class="photo-placeholder">
+              <span class="camera-icon">📷</span>
+              <strong>GAMBAR 06</strong>
+              <small>Masukkan foto panduan keenam</small>
+            </div>
+            <!-- <img src="foto6.jpg" alt="Langkah keenam"> -->
+          </div>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="step-header">
+          <div class="step-number">07</div>
+          <div class="step-heading">
+            <span class="step-label">STEP SEVEN</span>
+            <h3>KETENTUAN DONASI</h3>
+          </div>
+        </div>
+        <p class="step-description">
+          Donasi sesuai dengan perjanjian tadi, Bisa kamu lebihkan sesuka yang kamu mau (lebih banyak lebih bagus) Tanda + untuk menambah 10 AC,Tanda - untuk mengurangi 10 AC.
+        </p>
+        <div class="photo-frame">
+          <div class="photo">
+            <div class="photo-placeholder">
+              <span class="camera-icon">📷</span>
+              <strong>GAMBAR 07</strong>
+              <small>Masukkan foto panduan ketujuh</small>
+            </div>
+            <!-- <img src="foto7.jpg" alt="Langkah ketujuh"> -->
+          </div>
+        </div>
+      </article>
+      
+      <article class="step">
+  <div class="step-header">
+    <div class="step-number">08</div>
+    <div class="step-heading">
+      <span class="step-label">STEP EIGHT</span>
+      <h3>SISA DONASI</h3>
+    </div>
+  </div>
+  <p class="step-description">
+    Kamu bisa kumpulan untuk spin PET / Membeli hiasan profil di bagian MENU Di step 2, spin dan dapatkan PET, PET bisa menghasilkan AC tergantung dengan tier kelangkaannya.
+  </p>
+  <div class="photo-frame">
+    <div class="photo">
+      <div class="photo-placeholder">
+        <span class="camera-icon">📷</span>
+        <strong>GAMBAR 08</strong>
+        <small>Masukkan foto panduan ketujuh</small>
+      </div>
+      <!-- <img src="foto7.jpg" alt="Langkah ketujuh"> -->
+    </div>
+  </div>
+</article>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-logo">ANIBIPLAY ✦</div>
+    <p>
+      Terima kasih telah mampir ke web ini.<br>
+      suport Rp.1.000 sangat berarti bagi kami.<br>
+      <br>
+      ⛔Bukan web resmi ANIBIPLAY⛔.
+    </p>
+    <a href="#top" class="back-top">↑ Kembali ke atas</a>
+    <br>
+    <br>
+  </footer>
+
+</div>
+
+<!-- JAVASCRIPT MODE CERAH / GELAP -->
+<script>
+const lightButton = document.getElementById("lightMode");
+const darkButton = document.getElementById("darkMode");
+
+function setTheme(theme) {
+  const isDark = theme === "dark";
+
+  document.body.classList.toggle("dark-mode", isDark);
+
+  lightButton.classList.toggle("active", !isDark);
+  darkButton.classList.toggle("active", isDark);
+
+  lightButton.setAttribute("aria-pressed", String(!isDark));
+  darkButton.setAttribute("aria-pressed", String(isDark));
+
+  document.querySelector('meta[name="theme-color"]')
+    .setAttribute("content", isDark ? "#151522" : "#f5f5ff");
+
+  try {
+    localStorage.setItem("anibiplay-theme", theme);
+  } catch (error) {}
+}
+
+lightButton.addEventListener("click", () => setTheme("light"));
+darkButton.addEventListener("click", () => setTheme("dark"));
+
+try {
+  const savedTheme = localStorage.getItem("anibiplay-theme");
+  setTheme(savedTheme === "dark" ? "dark" : "light");
+} catch (error) {
+  setTheme("light");
+}
+</script>
+
+</body>
+</html>
